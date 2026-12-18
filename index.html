@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4f5">
+  <title>For Riddhu ♡</title>
+  <style>
+    :root {
+      --cream:#fffaf3; --pink:#f8dfe5; --rose:#c87991;
+      --deep:#754657; --ink:#624b51; --white:#fff;
+      --shadow:0 12px 35px rgba(143,83,105,.11);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--ink);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+      background:linear-gradient(180deg,#fff8f6 0%,#fffaf3 48%,#fff4f5 100%);
+    }
+    a { color:inherit; }
+    .nav {
+      position:sticky; top:0; z-index:5; display:flex; justify-content:center;
+      gap:8px; flex-wrap:wrap; padding:12px 10px;
+      background:rgba(255,250,243,.88); backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(200,121,145,.16);
+    }
+    .nav a {
+      text-decoration:none; font-size:.78rem; padding:8px 11px;
+      border-radius:999px; background:#fff; color:var(--deep);
+    }
+    .hero {
+      min-height:78vh; display:grid; place-items:center; text-align:center;
+      padding:70px 22px 54px; position:relative; overflow:hidden;
+    }
+    .hero:before,.hero:after {
+      content:"♡"; position:absolute; color:#e8b8c6; opacity:.45;
+      font-size:110px; transform:rotate(-15deg);
+    }
+    .hero:before { left:-18px; top:65px; }
+    .hero:after { right:-10px; bottom:35px; font-size:145px; }
+    .hero-inner { max-width:680px; position:relative; z-index:1; }
+    .eyebrow { color:var(--rose); letter-spacing:.2em; text-transform:uppercase; font-size:.72rem; }
+    h1 { color:var(--deep); font-family:Georgia,serif; font-size:clamp(3.2rem,13vw,6.5rem); font-weight:400; line-height:.98; margin:18px 0; }
+    .hero p { line-height:1.8; font-size:1.02rem; max-width:490px; margin:0 auto 25px; }
+    .pill {
+      display:inline-block; padding:12px 20px; border-radius:999px;
+      background:var(--rose); color:white; text-decoration:none; box-shadow:var(--shadow);
+    }
+    section { padding:65px 19px; scroll-margin-top:65px; }
+    .wrap { width:min(900px,100%); margin:auto; }
+    .section-head { text-align:center; margin-bottom:28px; }
+    h2 { color:var(--deep); font:400 clamp(2rem,7vw,3rem)/1.1 Georgia,serif; margin:8px 0 10px; }
+    .section-head p { line-height:1.7; margin:0 auto; max-width:540px; }
+    .paper {
+      background:rgba(255,255,255,.82); border:1px solid #f3dce2;
+      border-radius:24px; padding:24px; box-shadow:var(--shadow);
+    }
+    .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    .photo {
+      min-height:190px; border-radius:18px; overflow:hidden; position:relative;
+      background:linear-gradient(145deg,#f6dce4,#fff0e6);
+      display:grid; place-items:center; text-align:center; color:#986678;
+    }
+    .photo img { width:100%; height:100%; min-height:190px; object-fit:cover; position:absolute; inset:0; }
+    .photo span { padding:18px; z-index:1; font-size:.9rem; }
+    .photo img + span { display:none; }
+    .timeline { display:grid; gap:14px; max-width:650px; margin:auto; }
+    .moment { display:grid; grid-template-columns:72px 1fr; gap:14px; align-items:start; }
+    .date {
+      background:var(--pink); color:var(--deep); border-radius:16px;
+      padding:12px 6px; text-align:center; font-size:.8rem; font-weight:700;
+    }
+    .date b { display:block; font:1.6rem Georgia,serif; }
+    .moment-card { background:white; border:1px solid #f3dce2; padding:16px 18px; border-radius:17px; }
+    .moment-card h3 { color:var(--deep); margin:0 0 6px; font:1.2rem Georgia,serif; }
+    .moment-card p { margin:0; line-height:1.65; font-size:.93rem; }
+    .letter { font:1.06rem/1.95 Georgia,serif; white-space:pre-line; }
+    .letter .sign { color:var(--rose); font-style:italic; margin-top:20px; }
+    .song-card { text-align:center; }
+    .vinyl {
+      width:145px; height:145px; border-radius:50%; margin:4px auto 20px;
+      display:grid; place-items:center; color:#fff;
+      background:repeating-radial-gradient(circle,#684454 0 2px,#7c5264 3px 5px);
+      box-shadow:var(--shadow);
+    }
+    .vinyl span { width:48px; height:48px; border-radius:50%; background:#f4d6df; display:grid; place-items:center; color:var(--deep); }
+    .song-card p { line-height:1.7; }
+    .surprise {
+      border:0; cursor:pointer; font:inherit; font-size:1rem;
+      padding:14px 22px; border-radius:999px; color:white; background:var(--rose);
+      box-shadow:var(--shadow);
+    }
+    #secret { display:none; margin-top:20px; padding:20px; background:#fff; border-radius:18px; line-height:1.8; animation:appear .45s ease; }
+    #secret.show { display:block; }
+    @keyframes appear { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
+    footer { text-align:center; padding:32px 15px 48px; color:#a47786; font:1.1rem Georgia,serif; }
+    .tiny { font-size:.78rem; color:#a47786; }
+    @media(min-width:650px) { .gallery { grid-template-columns:repeat(3,minmax(0,1fr)); } .photo { min-height:230px; } .photo img { min-height:230px; } }
+    @media(max-width:360px) { .nav { gap:5px; } .nav a { font-size:.7rem; padding:7px 8px; } .moment { grid-template-columns:60px 1fr; gap:9px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#memories">memories</a><a href="#timeline">our story</a>
+    <a href="#letter">letter</a><a href="#song">our song</a><a href="#surprise">surprise</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">a little corner of the internet, just for you</div>
+      <h1>for Riddhu ♡</h1>
+      <p>six months of us, a thousand little moments, and one very grateful heart. this tiny place is yours.</p>
+      <a class="pill" href="#memories">come see our little world ↓</a>
+      <p class="tiny" style="margin-top:22px">made with love, always</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="memories">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">the moments i keep close</div>
+          <h2>our little gallery</h2>
+          <p>every picture has a story, and every story has you in it. ♡</p>
+        </div>
+        <div class="gallery">
+          <!-- Replace photos/photo1.jpg etc. with your own uploaded picture filenames. -->
+          <div class="photo"><img src="photos/photo1.jpg" alt="A favourite memory together" onerror="this.remove()"><span>our favourite memory ♡<br><small>add photos/photo1.jpg</small></span></div>
+          <div class="photo"><img src="photos/photo2.jpg" alt="A happy moment together" onerror="this.remove()"><span>that smile of yours ♡<br><small>add photos/photo2.jpg</small></span></div>
+          <div class="photo"><img src="photos/photo3.jpg" alt="A special day together" onerror="this.remove()"><span>a day i'll replay forever ♡<br><small>add photos/photo3.jpg</small></span></div>
+          <div class="photo"><img src="photos/photo4.jpg" alt="A little adventure together" onerror="this.remove()"><span>our little adventures ♡<br><small>add photos/photo4.jpg</small></span></div>
+          <div class="photo"><img src="photos/photo5.jpg" alt="A candid memory together" onerror="this.remove()"><span>the candid ones >>> ♡<br><small>add photos/photo5.jpg</small></span></div>
+          <div class="photo"><img src="photos/photo6.jpg" alt="Another favourite memory" onerror="this.remove()"><span>and a million more to come ♡<br><small>add photos/photo6.jpg</small></span></div>
+        </div>
+        <p class="tiny" style="text-align:center;margin-top:15px">Tip: use copies of your photos and name them photo1.jpg to photo6.jpg.</p>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">six months, one favourite story</div>
+          <h2>the story of us</h2>
+          <p>six little chapters so far. the best part is that we're still writing them.</p>
+        </div>
+        <div class="timeline">
+          <div class="moment"><div class="date"><b>01</b>month</div><div class="moment-card"><h3>chapter one</h3><p>the beginning of something that became so important to me.</p></div></div>
+          <div class="moment"><div class="date"><b>02</b>month</div><div class="moment-card"><h3>getting closer</h3><p>more conversations, more smiles, and more reasons to look forward to every day.</p></div></div>
+          <div class="moment"><div class="date"><b>03</b>month</div><div class="moment-card"><h3>our own little world</h3><p>somewhere along the way, ordinary days started feeling a lot more special.</p></div></div>
+          <div class="moment"><div class="date"><b>04</b>month</div><div class="moment-card"><h3>four months of us</h3><p>a reminder of how much happiness one person can bring into my life.</p></div></div>
+          <div class="moment"><div class="date"><b>05</b>month</div><div class="moment-card"><h3>still choosing us</h3><p>learning, supporting each other, and making memories worth keeping.</p></div></div>
+          <div class="moment"><div class="date"><b>06</b>month</div><div class="moment-card"><h3>six months, Riddhu ♡</h3><p>and somehow, i'm even more grateful that it's you. here's to everything still waiting for us.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">a few words from me to you</div>
+          <h2>my letter to you</h2>
+        </div>
+        <article class="paper letter">happy six months, my Riddhu ♡
+
+i genuinely don't know how to put these six months into words, but i do know that i'm so, so grateful for you. these have been some of the happiest months of my life, and having you beside me has made even the simplest days feel special.
+
+thank you for supporting me, understanding me, listening to me, and being there for me. i hope you know how much that means to me. i notice the little things you do, and i appreciate them more than i can explain.
+
+i love all the memories we've made so far, from our conversations to our little moments together, including that first short ride with you. it might have been a small ride, but it's one of those memories i'll always keep close.
+
+i don't expect every day to be perfect. i just want us to keep learning, laughing, supporting each other, and making our own memories. i want to keep celebrating your wins, being there on the difficult days, and reminding you how loved and appreciated you are.
+
+thank you for being you, Riddhu. thank you for these six months. if i could choose all over again, i'd still be so happy that it was you.
+
+<div class="sign">always yours, ♡</div></article>
+      </div>
+    </section>
+
+    <section id="song">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">press play and think of us</div>
+          <h2>our song</h2>
+        </div>
+        <div class="paper song-card">
+          <div class="vinyl"><span>♫</span></div>
+          <h3 style="font:1.7rem Georgia,serif;color:var(--deep);margin:0">Kashish</h3>
+          <p>some songs just feel a little more special when they remind me of you.</p>
+          <a class="pill" href="https://open.spotify.com/search/Kashish" target="_blank" rel="noopener">find Kashish on Spotify ♡</a>
+          <p class="tiny">This opens Spotify search so you can choose the exact version you both love.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="surprise">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">psst... there's one more thing</div>
+          <h2>a tiny surprise</h2>
+          <p>this button has a very important message behind it.</p>
+        </div>
+        <div class="paper" style="text-align:center">
+          <button class="surprise" id="surpriseButton" type="button">tap for your surprise ♡</button>
+          <div id="secret" aria-live="polite">
+            <div style="font:2rem Georgia,serif;color:var(--rose)">Riddhu, you are my favourite notification,</div>
+            <p>my favourite person to talk to, and one of the best parts of my life. this website is just a tiny reminder that someone is very, very grateful for you. happy six months, babyyy. i love youuu ♡</p>
+            <div style="font-size:1.6rem">♡ ♡ ♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>made for Riddhu, with all my love ♡<br><span class="tiny">six months down, so many memories to go.</span></footer>
+  <script>
+    const button = document.getElementById("surpriseButton");
+    const secret = document.getElementById("secret");
+    button.addEventListener("click", () => {
+      secret.classList.toggle("show");
+      button.textContent = secret.classList.contains("show") ? "hide my surprise ♡" : "tap for your surprise ♡";
+    });
+  </script>
+</body>
+</html>
